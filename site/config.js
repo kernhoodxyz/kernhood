@@ -38,7 +38,7 @@ window.KERNHOOD = {
 
   links: {
     x: 'https://x.com/kernhood',          // https://x.com/<handle> (empty = hidden)
-    telegram: '',   // https://t.me/<channel> (empty = hidden)
+    telegram: 'https://t.me/kernhood',   // https://t.me/<channel> (empty = hidden)
     github: 'https://github.com/kernhoodxyz/kernhood',     // public source code, https://github.com/<org>/<repo> (empty = hidden)
     pons: '',       // empty = automatic: https://ponsfamily.com/launchpad/<CA> once the CA exists
   },
