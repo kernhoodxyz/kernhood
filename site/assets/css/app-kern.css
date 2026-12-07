@@ -1,0 +1,172 @@
+/* KERNHOOD /app (and the app parts of /verify), loaded after app.css + v-*.css, on the kern.css tokens.
+   Black, flat, lowercase: the site nav sits fixed top-left (home · app · … · connect / address + logout), the sidebar under it is
+   a column of tiny lowercase rows (name left, codename right, the open one a white box), the page header is one big lowercase
+   line, cards are hairline boxes, buttons are white boxes or 1px white outlines that invert on hover. Phones: the sidebar becomes
+   a row of text chips at the bottom. Sizes use rem (root = .6944vw on desktop) with px floors so small text stays readable. */
+
+.bx {
+  --n0: #000; --n1: #000; --n2: #0D0D0D; --n3: #161616; --n4: #1F1F1F; --nin: #000;
+  --line: var(--k-line); --line2: var(--k-line2); --line3: rgba(255, 255, 255, .5);
+  --t0: #FFF; --t1: rgba(255, 255, 255, .84); --t2: var(--k-t2); --t3: var(--k-t3);
+  --ember: #FFF; --ember-hi: #FFF; --ember-ink: #000; --ember-soft: rgba(255, 255, 255, .1);
+  --amber: var(--k-warn); --sig: #FFF;
+  --up: #FFF; --down: var(--k-bad); --bad: var(--k-bad);
+  --r: 0px; --r2: 0px; --r3: 0px;
+  --disp: var(--k-sans); --mo: var(--k-mono);
+  --gx-w: max(24rem, 216px);
+  --gx-s: max(1.2rem, 12px);   /* small UI text */
+  --gx-b: max(1.4rem, 14px);   /* body UI text */
+  background: #000; color: #FFF; font-family: var(--k-sans); font-size: var(--gx-b); letter-spacing: 0;
+}
+.bx .mono, .bx code, .bx .bx-code, .bx .bx-icode, .bx pre { font-family: var(--k-mono); letter-spacing: 0; text-transform: none; }
+.bx time { font-family: inherit; }
+.bx :focus-visible { outline: 1px solid #FFF; outline-offset: 2px; }
+.bx ::selection { background: #FFF; color: #000; }
+.bx :where(a) { color: #FFF; text-decoration-color: var(--k-t3); }
+.bx :where(a):hover { color: #FFF; text-decoration-color: #FFF; }
+
+/* ---------- sidebar: tiny lowercase rows under the fixed nav ---------- */
+.gx-side { position: fixed; left: 0; top: 0; bottom: 0; z-index: 45; width: var(--gx-w); display: flex; flex-direction: column; padding: 9rem var(--k-pad) var(--k-pad);
+  background: #000; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.gx-side::-webkit-scrollbar { display: none; }
+.gx-nav { display: flex; flex-direction: column; gap: 1px; }
+.gx .gx-grp { margin: 2.6rem 0 .6rem; padding: 0 .5rem; font: 400 var(--gx-s)/1 var(--k-sans); text-transform: lowercase; color: var(--k-t3); }
+.gx .gx-grp:first-child { margin-top: 0; }
+.gx-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .5rem; color: #FFF !important; text-decoration: none !important;
+  font: 400 var(--gx-s)/1.15 var(--k-sans); text-transform: lowercase; white-space: nowrap; }
+.gx-row span { overflow: hidden; text-overflow: ellipsis; }
+.gx-row small { font-size: inherit; color: var(--k-t3); }
+.gx-row.is-on, .gx-row[aria-current="page"] { background: #FFF; color: #000 !important; }
+.gx-row.is-on small, .gx-row[aria-current="page"] small { color: rgba(0, 0, 0, .5); }
+@media (hover: hover) and (pointer: fine) { .gx-row:hover { background: #FFF; color: #000 !important; } .gx-row:hover small { color: rgba(0, 0, 0, .5); } }
+.gx-side__foot { margin-top: auto; padding-top: 3rem; display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; }
+.gx-badge { display: inline-flex; padding: .5rem; font: 400 var(--gx-s)/1 var(--k-sans); text-transform: lowercase; color: #FFF; background: var(--k-chip); border: 0 !important; }
+.gx .gx-note { margin: 0; padding: 0 .5rem; font-size: var(--gx-s); line-height: 1.35; color: var(--k-t3); text-transform: lowercase; }
+
+/* ---------- shell + the thin status line ---------- */
+.gx-shell { position: relative; z-index: 1; margin-left: var(--gx-w); min-height: 100vh; display: flex; flex-direction: column; min-width: 0; padding-top: 9rem; }
+.gx-top { display: flex; align-items: center; justify-content: space-between; gap: 1.6rem; padding: 0 var(--k-pad) 1.2rem 0; border-bottom: 1px solid var(--k-line);
+  font: 400 var(--gx-s)/1 var(--k-sans); text-transform: lowercase; }
+.gx .gx-crumb { display: flex; align-items: baseline; gap: .6rem; margin: 0; min-width: 0; white-space: nowrap; font-size: var(--gx-s); }
+.gx-crumb a { color: var(--k-t3) !important; text-decoration: none !important; }
+.gx-crumb a:hover { color: #FFF !important; }
+.gx-crumb i { font-style: normal; color: var(--k-t4); }
+.gx-crumb b { font-weight: 400; color: #FFF; text-transform: lowercase; }
+.gx-crumb span { color: var(--k-t3); text-transform: lowercase; }
+.gx-top__r { display: flex; align-items: center; gap: .5rem; min-width: 0; }
+.gx-chain, .gx-tick { display: inline-flex; align-items: center; gap: .6rem; padding: .5rem; background: var(--k-chip); color: #FFF; white-space: nowrap; font-size: var(--gx-s); }
+.gx-chain i { width: .6rem; height: .6rem; min-width: 6px; min-height: 6px; background: #FFF; animation: k-blink 1.6s steps(1) infinite; }
+.gx-tick { color: var(--k-t2); }
+.gx-tick b { font-weight: 400; color: #FFF; font-variant-numeric: tabular-nums; }
+@keyframes k-blink { 50% { opacity: .2; } }
+
+/* ---------- main + the big lowercase page header ---------- */
+.gx .bx-main { max-width: 132rem; width: 100%; margin: 0; padding: 4.8rem var(--k-pad) 12rem 0; gap: 3.2rem; min-height: 0; flex: 1; }
+.gx-ph { padding: 0 0 1rem; }
+.gx-ph__t { display: block; margin: 0; font: 400 max(10rem, 44px)/.9 var(--k-sans); letter-spacing: -.02em; text-transform: lowercase; color: #FFF; text-wrap: balance; }
+.gx-ph__t i { display: inline-block; font-style: normal; color: var(--k-t4); margin: 0 .12em; }
+.gx-ph__t em { display: inline-block; font-style: normal; color: var(--k-t3); }
+.gx .gx-ph__lead { margin: 2.4rem 0 0; max-width: 72rem; font-size: max(1.6rem, 15px); line-height: 1.35; color: var(--k-t2); }
+.gx-ph__lead b { color: #FFF; font-weight: 400; }
+.gx-foot { display: flex; justify-content: space-between; gap: 1.6rem; flex-wrap: wrap; margin-right: var(--k-pad); padding: 1.6rem 0 2rem; border-top: 1px solid var(--k-line);
+  font-size: var(--gx-s); color: var(--k-t3); text-transform: lowercase; }
+
+/* the views' own intro blocks: the page header says it now (forms and controls stay) */
+.gx .sy-hero, .gx .xr-hero__t, .gx #v-swap > .bx-hero, .gx .acc-head { display: none !important; }
+.gx .xr-hero { padding-top: 0; }
+
+/* ---------- cards, labels, headings, tables ---------- */
+.bx .bx-card, .bx .sy-panel, .bx .xr-panel, .bx .sa-chat, .bx .acc-card, .bx .bx-box, .bx .bx-plaincard, .bx .bx-rulecard, .bx .bx-chartcard, .bx .bx-deploycard,
+.bx .sa-side > *, .bx .sa-card, .bx .xr-card, .bx .xr-step, .bx .ap-card, .bx .wt-card {
+  background: transparent !important; border: 1px solid var(--k-line) !important; }
+.bx .bx-card-h h3, .bx .sy-lbl, .bx .xr-kick, .bx .bx-kicker, .bx .sy-kick, .bx .ap-sub, .bx .bx-lbl, .bx .sy-k, .bx .xr-lbl {
+  font-family: var(--k-sans); font-size: var(--gx-s); font-weight: 400; letter-spacing: 0; text-transform: none; color: #FFF; }
+.bx .sy-k, .bx .ap-sub { color: var(--k-t3); }
+.bx .bx-kicker, .bx .sy-kick { height: auto; padding: 0; border: 0 !important; background: none !important; }
+.bx .bx-card-h h3 svg { color: #FFF; width: 1.4rem; height: 1.4rem; min-width: 13px; min-height: 13px; }
+.bx .bx-card-h > a svg { width: 12px; height: 12px; vertical-align: -1px; }
+.bx h2, .bx h3, .bx .bx-h1, .bx .bx-h2, .bx .sy-h2, .bx .sy-h3, .bx .xr-h2, .bx .bx-h3, .bx .sy-mh { font-family: var(--k-sans); font-weight: 400; letter-spacing: -.02em; color: #FFF; }
+.bx .sy-h2, .bx .xr-h2, .bx .bx-h2, .bx .sy-mh { font-size: max(3.6rem, 26px); line-height: 1; }
+.bx .bx-lead, .bx .sy-p, .bx .bx-sub { color: var(--k-t2); }
+.bx b, .bx strong { font-weight: 500; }
+.bx table { border-collapse: collapse; }
+.bx table td, .bx table th { border-bottom: 1px solid var(--k-line); }
+.bx table th { font: 400 var(--gx-s)/1.2 var(--k-sans); text-transform: none; color: var(--k-t3); }
+.bx .bx-banner { border: 1px solid var(--k-line2); background: transparent; }
+.bx .bx-banner b { font-weight: 500; }
+.bx .bx-banner--example { border-color: var(--k-warn); }
+.bx .bx-up { color: #FFF; } .bx .bx-down { color: var(--k-bad); }
+
+/* ---------- controls: white boxes, outline boxes, invert on hover ---------- */
+.bx .bx-btn { --bh: max(3.6rem, 34px); padding: 0 max(1.4rem, 13px); font: 400 var(--gx-b)/1 var(--k-sans) !important; letter-spacing: 0; text-transform: lowercase; border: 1px solid #FFF !important;
+  background: #FFF; color: #000 !important; transition: background-color .15s, color .15s; }
+.bx .bx-btn:not(:disabled):hover { background: #000 !important; color: #FFF !important; }
+.bx .bx-btn--sm { --bh: max(3rem, 30px); padding: 0 max(1.1rem, 11px); font-size: var(--gx-s) !important; }
+.bx .bx-btn--xs { --bh: max(2.4rem, 24px); padding: 0 .8rem; font-size: var(--gx-s) !important; }
+.bx .bx-btn--lg { --bh: max(4.6rem, 44px); padding: 0 2rem; font-size: max(1.6rem, 15px) !important; }
+.bx .bx-btn--ember, .bx .bx-btn--gold, .bx .bx-btn--light { background: #FFF !important; color: #000 !important; animation: none; }
+.bx .bx-btn--quiet, .bx .bx-btn--out { background: transparent !important; color: #FFF !important; }
+.bx .bx-btn--quiet:not(:disabled):hover, .bx .bx-btn--out:not(:disabled):hover { background: #FFF !important; color: #000 !important; }
+.bx .bx-btn--danger { background: transparent !important; border-color: var(--k-bad) !important; color: var(--k-bad) !important; }
+.bx .bx-btn--danger:not(:disabled):hover { background: var(--k-bad) !important; color: #000 !important; }
+.bx .bx-btn:not(:disabled):active { transform: none; }
+.bx .bx-chip, .bx .bx-mini, .bx .bx-pill, .bx .bx-paper, .bx .bx-extag, .bx .bx-side, .bx .bx-mchip, .bx .bx-preset, .bx .bx-sugg, .bx .bx-tokbtn, .bx .sa-chip, .bx .sy-chip, .bx .xr-chip, .bx .xr-tag {
+  font-family: var(--k-sans); letter-spacing: 0; text-transform: none; border-color: transparent; background: var(--k-chip); color: #FFF; }
+.bx .bx-chip:hover, .bx .bx-sugg:hover, .bx .bx-preset:hover, .bx .sa-chip:hover, .bx .xr-chip:hover { background: #FFF; color: #000; }
+.bx .bx-chip.is-on, .bx .bx-preset.is-on, .bx .xr-chip.is-on, .bx .sa-chip.is-on { background: #FFF; color: #000; border-color: #FFF; }
+.bx .bx-seg { padding: 0; gap: .5rem; border: 0 !important; background: transparent; }
+.bx .bx-seg button { font: 400 var(--gx-s)/1 var(--k-sans); text-transform: lowercase; background: var(--k-chip); color: #FFF; border: 0; }
+.bx .bx-seg button[aria-pressed="true"], .bx .bx-seg button[aria-selected="true"], .bx .bx-seg button.is-on { background: #FFF !important; color: #000 !important; }
+.bx .bx-in, .bx .bx-ta, .bx select.bx-in, .bx .bx-search input { background: rgba(0, 0, 0, .5); border: 1px solid rgba(255, 255, 255, .2); color: #FFF; font-family: var(--k-sans); letter-spacing: 0; }
+.bx .bx-in.mono, .bx .bx-ta.mono { font-family: var(--k-mono); }
+.bx .bx-in::placeholder, .bx .bx-ta::placeholder { color: var(--k-t3); text-transform: lowercase; }
+.bx .bx-in:focus, .bx .bx-ta:focus, .bx .bx-search input:focus { border-color: #FFF !important; outline: none; }
+.bx .bx-toast { background: #FFF; color: #000; border: 0; font: 400 var(--gx-b)/1.3 var(--k-sans); text-transform: none; }
+.bx .bx-toast[data-kind="warn"] { background: var(--k-bad); color: #000; }
+.bx .acc-tier b { font-weight: 400; color: #FFF; }
+.bx .acc-tier.is-on { border-color: #FFF !important; background: transparent !important; }
+.bx .sy-av { background: #000 !important; border: 1px solid var(--k-line2) !important; }
+.bx .sy-av__q { display: none; }
+.bx .sy-ticks::before, .bx .sy-ticks::after, .bx .sa-tick, .bx .bx-bg { display: none !important; }
+
+/* ---------- connect wallet (EIP-6963 list with wallet logos) + confirm dialogs ---------- */
+.bx-modal { background: rgba(0, 0, 0, .86) !important; }
+.bx-modal__box { background: #000 !important; border: 1px solid var(--k-line2) !important; color: #FFF; }
+.bx-modal__box h2 { font: 400 max(3.2rem, 24px)/1.05 var(--k-sans); letter-spacing: -.02em; }
+.bx-modal__p { color: var(--k-t2) !important; }
+.bx-modal__x { border: 0 !important; background: var(--k-chip) !important; color: #FFF !important; }
+.bx-modal__x:hover { background: #FFF !important; color: #000 !important; }
+.bx-cn__mark { border: 0 !important; background: transparent !important; }
+.bx-cn__mark img { width: 100%; height: 100%; object-fit: contain; }
+.bx-wl { gap: 1px; }
+.bx-wl__i { border: 1px solid var(--k-line) !important; background: transparent !important; color: #FFF !important; }
+.bx-wl__i:hover { background: #FFF !important; color: #000 !important; border-color: #FFF !important; }
+.bx-wl__i img { background: #FFF; }
+.bx-wl__i b { font-weight: 400; }
+.bx-wl__i small, .bx-wl small, .bx-wl em { border: 0 !important; background: var(--k-chip) !important; color: inherit !important; font-family: var(--k-sans) !important; text-transform: lowercase !important; }
+.bx-wl__i.is-det small { background: #FFF !important; color: #000 !important; }
+.bx-wl__i:hover small { background: rgba(0, 0, 0, .1) !important; }
+
+/* ---------- below 1024: the nav collapses to a menu, the sidebar becomes a row of text chips at the bottom ---------- */
+@media (max-width: 1023px) {
+  .gx-side { display: none; }
+  .gx-shell { margin-left: 0; padding-top: 7.2rem; }
+  .gx-top { flex-wrap: wrap; row-gap: .8rem; padding: 0 0 1.2rem; margin: 0 var(--k-pad); }
+  .gx-crumb a, .gx-crumb i { display: none; }
+  .gx-tick[data-tick="eth"] { display: none; }
+  .gx .bx-main { padding: 3.2rem var(--k-pad) 14rem; gap: 2.4rem; }
+  .gx-ph__t { font-size: 7rem; line-height: .95; }
+  .gx .gx-ph__lead { margin-top: 1.6rem; }
+  .gx-foot { margin: 0 var(--k-pad); padding-bottom: 8rem; flex-direction: column; gap: .6rem; }
+  .gx .bx-dock { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; flex-wrap: nowrap; gap: .5rem; overflow-x: auto; scrollbar-width: none;
+    padding: 1rem var(--k-pad) calc(1rem + env(safe-area-inset-bottom)); background: #000 !important; border-top: 1px solid var(--k-line); }
+  .gx .bx-dock::-webkit-scrollbar { display: none; }
+  .gx .bx-dock a { flex: 0 0 auto; height: auto; padding: .6rem; gap: 0; background: var(--k-chip); color: #FFF !important; font: 400 max(1.2rem, 12px)/1 var(--k-sans); text-transform: lowercase; }
+  .gx .bx-dock a svg { display: none; }
+  .gx .bx-dock a span { font: inherit; text-transform: lowercase; }
+  .gx .bx-dock a.is-on { background: #FFF !important; color: #000 !important; }
+  .bx-toast { bottom: 7.2rem; }
+}
+@media (max-width: 860px) {
+  .bx-modal__box { padding: 2.4rem var(--k-pad) calc(2rem + env(safe-area-inset-bottom)); }
+}

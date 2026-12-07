@@ -1,0 +1,109 @@
+/* KERNHOOD home: the marquee, the case and the cursor (index.html only, loaded after home-desk.css). Look contract:
+   kernhood-tools/DESIGN-KERN.md. Black, white lowercase Inter Tight, hairlines, electric blue only as an accent; flat print:
+   no rounded corners, no gradients, no glow.
+   1. .km  one giant line of type, filled and outlined phrases, live bits from Pons; speed + direction follow the scroll.
+   2. .kc  "the case": every coin on the live Pons lists is a piece of metal type (a slug) that falls into a type case and piles up.
+           outline = on the curve, white = 50%+ to graduate, blue = launched < 10 min, grey = graduated, size = market cap.
+   3. .kx  a small cursor square (difference blend) that becomes a labelled white box over coins, links and buttons. */
+
+/* ---------- 1. marquee ---------- */
+.km { position: relative; z-index: 1; overflow: hidden; background: #000; color: #FFF; border-top: 1px solid rgba(255, 255, 255, .14); padding: 3.2rem 0 3.6rem; }
+.km-run { overflow: hidden; }
+.km-track { display: flex; width: max-content; will-change: transform; font: 400 20rem/1 'KH Display', 'Inter Tight', ui-sans-serif, system-ui, sans-serif; letter-spacing: -.02em; white-space: nowrap; font-kerning: normal; user-select: none; }
+.km-set { display: flex; flex: none; align-items: center; }
+.km-w { display: block; padding: 0 .02em .06em; }
+/* outlined: a 2px stroke painted under a black fill leaves a clean 1px line outside the glyph and hides the variable font's overlapping contours */
+.km-w--o { color: #000; -webkit-text-stroke: 2px #FFF; paint-order: stroke fill; }
+.km-sq { display: block; flex: none; width: .13em; height: .13em; margin: 0 .3em; background: #0C01FE; }
+
+/* ---------- 2. the case ---------- */
+.kc { position: relative; z-index: 1; display: flex; flex-direction: column; height: 100vh; height: 100svh; min-height: 52rem; overflow: hidden; background: #000; color: #FFF; border-top: 1px solid rgba(255, 255, 255, .14); }
+.kc-lab { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; gap: 2rem; margin: 0; padding: 9.6rem 2.25rem 0; font-size: 2rem; line-height: 1.2; text-transform: lowercase; pointer-events: none; }
+.kc-lab > span:last-child { max-width: 40ch; text-align: right; color: rgba(255, 255, 255, .6); }
+.kc-lab [data-case-hint] { display: block; }
+.kc-stage { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.kc-foot { position: relative; z-index: 2; display: flex; flex: none; align-items: center; justify-content: space-between; gap: .8rem 2.4rem; flex-wrap: wrap; min-height: 5.6rem; padding: 1.2rem 2.25rem;
+  border-top: 1px solid rgba(255, 255, 255, .14); background: #000; font-size: max(1.2rem, 12px); line-height: 1.3; color: rgba(255, 255, 255, .6); text-transform: lowercase; }
+.kc-key { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 2rem; margin: 0; padding: 0; list-style: none; }
+.kc-key li { display: flex; align-items: center; gap: .7rem; white-space: nowrap; }
+.kc-k { display: block; flex: none; width: 1.8rem; height: 1.1rem; min-width: 16px; min-height: 10px; box-sizing: border-box; border: 1px solid #FFF; }
+.kc-k--w { background: #FFF; }
+.kc-k--b { background: #0C01FE; border-color: #0C01FE; }
+.kc-k--g { background: #262626; border-color: #262626; }
+.kc-k--s { width: auto; height: auto; min-width: 0; min-height: 0; border: 0; font-style: normal; color: #FFF; }
+.kc-at { margin: 0; text-align: right; }
+
+/* the slugs: a piece of type each; size from the market-cap tier, text width measured by the script */
+.kc-s { position: absolute; left: 0; top: 0; z-index: 1; display: flex; align-items: center; box-sizing: border-box; height: var(--h); margin: 0; padding: 0 .3em .04em; border: 1px solid #FFF; border-radius: 0;
+  background: #000; color: #FFF; font: 400 var(--fs)/1 'Inter Tight', ui-sans-serif, system-ui, sans-serif; letter-spacing: -.025em; white-space: nowrap; text-transform: none;
+  cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; will-change: transform; transform: translate3d(-9999px, 0, 0); }
+.kc-s--1 { --h: 4.8rem; --fs: 2.8rem; }
+.kc-s--2 { --h: 7.2rem; --fs: 4.4rem; }
+.kc-s--3 { --h: 10.8rem; --fs: 6.8rem; }
+.kc-d { opacity: .5; margin-right: .03em; }
+.kc-s i { display: none; align-self: flex-start; margin: .5rem 0 0 .35em; font: 500 max(1rem, 10px)/1 'Inter Tight', ui-sans-serif, system-ui, sans-serif; font-style: normal; letter-spacing: 0; text-transform: lowercase; }
+.kc-s.is-hot { background: #FFF; color: #000; }
+.kc-s.is-grad { background: #262626; border-color: #262626; color: rgba(255, 255, 255, .78); }
+.kc-s.is-new { background: #0C01FE; border-color: #0C01FE; color: #FFF; }
+.kc-s.is-new i { display: block; }
+.kc-s.is-out { opacity: 0; transition: opacity .5s linear; }
+.kc-s:focus-visible { outline: 1px solid #FFF; outline-offset: 3px; }
+.kc.is-live .kc-s { touch-action: auto; }
+@media (hover: hover) and (pointer: fine) {
+  .kc.is-live .kc-s { cursor: grab; }
+  .kc.is-live .kc-s.is-drag { cursor: grabbing; z-index: 40; }
+}
+
+/* the note next to a slug (hover / focus) */
+.kc-tip { position: absolute; left: 0; top: 0; z-index: 50; display: flex; flex-direction: column; gap: .2rem; padding: .7rem .9rem .8rem; background: #000; outline: 1px solid #FFF; outline-offset: -1px;
+  font-size: max(1.2rem, 12px); line-height: 1.35; white-space: nowrap; color: rgba(255, 255, 255, .6); text-transform: lowercase; pointer-events: none; }
+.kc-tip[hidden] { display: none; }
+.kc-tip b { font-weight: 400; color: #FFF; text-transform: none; }
+.kc-tip .kc-q { text-transform: none; }
+.kc-tip span:last-child { margin-top: .3rem; color: #FFF; }
+
+/* one line when a new coin lands */
+.kc-toast { position: absolute; left: 50%; top: 15.2rem; z-index: 60; margin: 0; padding: .7rem .9rem; background: #FFF; color: #000; font-size: max(1.4rem, 13px); line-height: 1; white-space: nowrap; text-transform: lowercase;
+  transform: translate3d(-50%, -.8rem, 0); opacity: 0; transition: transform .35s cubic-bezier(.19, 1, .22, 1), opacity .2s linear; pointer-events: none; }
+.kc-toast.is-in { transform: translate3d(-50%, 0, 0); opacity: 1; }
+.kc-toast[hidden] { display: none; }
+.kc-toast .kc-q { text-transform: none; }
+
+/* reduced motion or no physics: the same slugs set still, in a wrapped grid */
+.kc.is-still { height: auto; min-height: 100vh; }
+.kc.is-still .kc-stage { display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 1rem; padding: 18rem 2.25rem 6rem; }
+.kc.is-still .kc-s { position: relative; transform: none; will-change: auto; }
+
+/* ---------- 3. cursor (fine pointers, motion welcome; the native cursor stays) ---------- */
+.kx-dot, .kx-tag { position: fixed; left: 0; top: 0; z-index: 2147483000; pointer-events: none; will-change: transform; }
+.kx-dot { width: 10px; height: 10px; margin: -5px 0 0 -5px; mix-blend-mode: difference; opacity: 0; transition: opacity .2s linear; }
+.kx-dot i { display: block; width: 100%; height: 100%; background: #FFF; transition: transform .22s cubic-bezier(.19, 1, .22, 1), opacity .18s linear; }
+.kx-dot.is-on { opacity: 1; }
+.kx-dot.is-tag i { transform: scale(2.6); opacity: 0; }
+.kx-tag span { display: block; padding: 4px 6px 5px; background: #FFF; color: #000; box-shadow: 0 0 0 1px #000; font: 500 11px/1 'Inter Tight', ui-sans-serif, system-ui, sans-serif; letter-spacing: .01em; white-space: nowrap; text-transform: lowercase;
+  transform: translate3d(12px, 16px, 0) scale(.25); transform-origin: 0 0; opacity: 0; transition: transform .22s cubic-bezier(.19, 1, .22, 1), opacity .12s linear; }
+.kx-tag.is-on span { transform: translate3d(12px, 16px, 0) scale(1); opacity: 1; }
+
+@media (min-width: 1024px) {
+  .kc-lab { padding-left: 10.6rem; padding-right: 10.6rem; }
+  .kc-foot { padding-left: 10.6rem; padding-right: 10.6rem; }
+  .kc-toast { top: 9.6rem; }
+}
+@media (max-width: 1023px) {
+  .km { padding: 2.4rem 0 2.8rem; }
+  .km-track { font-size: 9rem; }
+  .kc-lab { padding-top: 7.2rem; font-size: 1.6rem; }
+  .kc-lab > span:last-child { max-width: 22ch; }
+  .kc-toast { top: 17rem; max-width: calc(100% - 3.2rem); overflow: hidden; text-overflow: ellipsis; }
+  .kc-foot { padding: 1rem 1.6rem 1.2rem; gap: .6rem 1.6rem; }
+  .kc-key { gap: .5rem 1.4rem; }
+  .kc-at { text-align: left; }
+  .kc-s--1 { --h: 3.4rem; --fs: 2rem; }
+  .kc-s--2 { --h: 4.8rem; --fs: 3rem; }
+  .kc-s--3 { --h: 6.8rem; --fs: 4.3rem; }
+  .kc-s i { margin-top: .3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .km-track { will-change: auto; }
+  .kc-toast, .kc-s.is-out { transition: none; }
+}

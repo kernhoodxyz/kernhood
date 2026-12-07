@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kernhood · your agent holds its own key and signs every move</title>
+<meta name="description" content="Kernhood is an AI agent with its own wallet on Robinhood Chain. Its key is born in your browser and never leaves it, it spends only inside your rules, it X-rays every Pons launch and it signs a receipt for every move that anyone can check.">
+<meta property="og:title" content="Kernhood · an AI agent that holds its own key">
+<meta property="og:description" content="Key born in your browser. Spends only inside your rules. X-rays every Pons launch. A signed receipt for every move.">
+<meta property="og:url" content="https://kernhood.xyz/">
+<link rel="canonical" href="https://kernhood.xyz/">
+<!-- @head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/InterTightVF.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kernhood">
+<meta property="og:image" content="https://kernhood.xyz/assets/img/og-kern-1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kernhood.xyz/assets/img/og-kern-1.png">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/kern.css">
+<script src="/config.js"></script>
+<script src="/assets/js/redirect.js"></script>
+<!-- @/head -->
+<link rel="stylesheet" href="/assets/css/home-kern.css">
+<link rel="stylesheet" href="/assets/css/home-desk.css">
+<link rel="stylesheet" href="/assets/css/home-case.css">
+<link rel="stylesheet" href="/assets/css/home-race.css">
+<script>/* hero intro starts from its hidden state only when motion is welcome; dropped again after 4 s if the home script never ran */(function(d){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch(e){return}d.classList.add("kh-js");setTimeout(function(){d.classList.remove("kh-js")},4000)})(document.documentElement);</script>
+</head>
+<body class="o-home k-home" data-smooth>
+<!-- @nav -->
+<a class="skip" href="#main">skip to content</a>
+<header class="k-nav" id="nav">
+  <nav aria-label="Main"><ul class="k-nav__list">
+    <li><a class="k-chip" href="/">home</a></li>
+    <li><a class="k-chip" href="/app">app</a></li>
+    <li class="k-nav__opt"><a class="k-chip" href="/agents">agents</a></li>
+    <li class="k-nav__opt"><a class="k-chip" href="/verify">verify</a></li>
+    <li class="k-nav__opt"><a class="k-chip" href="/docs">docs</a></li>
+    <li class="k-nav__opt"><a class="k-chip" href="/token">token</a></li>
+    <li class="k-nav__opt"><a class="k-chip" href="#" data-link="github" hidden>github</a></li>
+    <li class="k-nav__w"><a class="k-chip" href="/app#account" data-connect data-nav-connect>connect</a></li>
+    <li class="k-nav__w k-nav__acct" data-acct hidden><a class="k-chip k-nav__addr" href="/app#account" title="your account"><img data-wicon src="/assets/wallets/wallet-connect.svg" alt="" width="12" height="12"><b data-short></b><small data-acct-sub></small></a><button class="k-chip" type="button" data-logout>logout</button></li>
+    <li class="k-nav__menu"><button class="k-chip menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="menu">menu</button></li>
+  </ul></nav>
+  <a class="k-nav__mark" href="/" aria-label="Kernhood home"><img src="/assets/img/mark.svg" alt="" width="50" height="50"></a>
+</header>
+<div class="k-menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="menu">
+  <ul class="k-menu__list">
+    <li><a href="/">home</a></li>
+    <li><a href="/app">app</a></li>
+    <li><a href="/agents">agents</a></li>
+    <li><a href="/verify">verify</a></li>
+    <li><a href="/docs">docs</a></li>
+    <li><a href="/token">token</a></li>
+    <li><a href="/radar">index</a></li>
+    <li><a href="#" data-link="github" hidden>github</a></li>
+    <li><a href="#" data-link="x" hidden>x</a></li>
+    <li><a href="#" data-link="telegram" hidden>telegram</a></li>
+  </ul>
+  <div class="k-menu__foot"><p>your agent, your rules, your receipts. times in utc.</p><a class="k-chip k-chip--grey" href="/docs#keys">where the key lives</a><a class="k-chip k-chip--grey" href="/stats">stats</a></div>
+</div>
+<!-- @/nav -->
+
+<main id="main" class="kh">
+
+<!-- ============ HERO: small words around one giant phrase, the CA line under it (the only place the CA lives) ============ -->
+<section class="kh-hero" id="top" aria-labelledby="kh-t" data-hero>
+  <h1 class="kh-sr" id="kh-t">your agent holds its own key and signs every move</h1>
+  <div class="kh-words" aria-hidden="true">
+    <span class="kh-w" style="--dy:-30;--my:23">your agent</span>
+    <span class="kh-w kh-w--r" style="--dy:20;--my:33">holds</span>
+    <span class="kh-w" style="--dy:-20;--my:67">its own key</span>
+    <span class="kh-w kh-w--r" style="--dy:30;--my:77">and signs</span>
+  </div>
+  <p class="kh-phrase" aria-hidden="true" data-phrase><span class="kh-phrase__t">every move</span></p>
+  <div class="kh-ca" data-ca>
+    <p class="kh-ca__soon ca-soon"><span>ca</span><i aria-hidden="true">·</i><span>soon</span></p>
+    <p class="kh-ca__live ca-live" hidden><span class="kh-ca__k">ca</span><code class="kh-ca__a ca-addr"></code><button class="kh-btn ca-copy" type="button" aria-label="copy the contract address"><span>copy</span></button><a class="kh-btn kh-btn--line" href="#" data-link="pons" data-buy hidden>buy on pons</a></p>
+  </div>
+  <a class="kh-hint" href="#desk">scroll</a>
+  <div class="kt" data-tape aria-label="live on pons">
+    <span class="kt-k"><i class="kh-dot" aria-hidden="true"></i>live on pons <b data-tape-eth></b></span>
+    <div class="kt-v"><div class="kt-r" data-tape-run data-still><span class="kt-i">reading pons…</span></div></div>
+  </div>
+</section>
+
+<!-- ============ DESK: paste any Pons CA, Rug Shield's default rules judge it here (no wallet); then the live board ============ -->
+<section class="kd" id="desk" aria-labelledby="kd-t">
+  <p class="kd-lab"><span>specimen, live</span><span>no wallet, no sign-up</span></p>
+  <h2 class="kh-sr" id="kd-t">scan any pons launch before you buy</h2>
+  <form class="kd-form" data-desk-form autocomplete="off" novalidate>
+    <label class="kh-sr" for="kd-in">a pons token contract address</label>
+    <input class="kd-in" id="kd-in" name="ca" type="text" inputmode="text" spellcheck="false" autocapitalize="off" placeholder="paste a pons ca" maxlength="80" data-desk-in>
+    <button class="kh-btn kd-go" type="submit" data-desk-go>would my agent buy it?</button>
+  </form>
+  <p class="kd-try" data-desk-try><span>or try one live from pons:</span></p>
+  <div class="kd-stage" data-desk-stage>
+    <div class="kd-log" data-desk-log hidden>
+      <p class="kd-pct" data-desk-pct aria-hidden="true">0%</p>
+      <ol class="kd-lines" data-desk-lines></ol>
+      <div class="kd-bar"><i data-desk-bar></i></div>
+    </div>
+    <p class="kd-err" data-desk-err hidden></p>
+    <div class="kd-out" data-desk-out hidden aria-live="polite">
+      <div class="kd-head">
+        <p class="kd-name"><span data-desk-name></span><small data-desk-ca></small></p>
+      </div>
+      <p class="kd-verdict" data-desk-verdict>allow</p>
+      <p class="kd-sub" data-desk-sub></p>
+      <ul class="kd-rows" data-desk-rows></ul>
+      <section class="kd-x kd-sky" data-desk-sky aria-label="holders now"></section>
+      <section class="kd-x kd-fm" data-desk-fm aria-label="the first minute"></section>
+      <ul class="kd-facts" data-desk-facts></ul>
+      <div class="kd-acts">
+        <a class="kh-btn" href="/app#xray" data-desk-full>full x-ray, block by block</a>
+        <button class="kh-btn kh-btn--line" type="button" data-desk-copy>copy scan link</button>
+        <a class="kh-btn kh-btn--line" href="/app#auto" data-desk-rules>set your own rules</a>
+        <a class="kh-btn kh-btn--line" href="#" target="_blank" rel="noopener noreferrer" data-desk-pons>open on pons</a>
+        <a class="kh-btn kh-btn--line" href="#" target="_blank" rel="noopener noreferrer" data-desk-exp>blockscout</a>
+      </div>
+      <p class="kd-note">read in your browser just now, straight from robinhood chain, the pons api and blockscout. these are rug shield's default rules; in the app you set your own, your agent checks them before every swap and autopilot buy, and a refusal becomes a signed receipt anyone can check at /verify. rug shield refuses what breaks the rules; it does not pick tokens.</p>
+    </div>
+    <div class="kd-sweep" aria-hidden="true"><i></i><b></b><b></b><b></b><b></b></div>
+  </div>
+
+  <div class="kd-board" data-board>
+    <div class="kd-bh">
+      <h2 class="kd-bt">pons right now</h2>
+      <div class="kd-tabs" role="group" aria-label="sort">
+        <button type="button" data-sort="newest" aria-pressed="true">newest</button>
+        <button type="button" data-sort="progress" aria-pressed="false">near graduation</button>
+        <button type="button" data-sort="volume" aria-pressed="false">most traded</button>
+        <button type="button" data-sort="marketcap" aria-pressed="false">biggest</button>
+      </div>
+    </div>
+    <ol class="kd-list" data-board-list><li class="kd-empty">reading pons…</li></ol>
+    <p class="kd-foot"><span data-board-at>live from the pons api</span><span>tap a row to run the shield on it · <a href="/radar">full index</a></span></p>
+  </div>
+</section>
+
+<!-- ============ MARQUEE: one giant line, filled and outlined, live bits from pons; it runs with the scroll (home-case.js) ============ -->
+<div class="km" id="marquee">
+  <p class="kh-sr">read the chain, not the chart.</p>
+  <div class="km-run" aria-hidden="true"><div class="km-track" data-mq-track><span class="km-set"><span class="km-w">read the chain</span><i class="km-sq"></i><span class="km-w km-w--o">not the chart</span><i class="km-sq"></i></span></div></div>
+</div>
+<!-- ============ THE CASE: every live pons coin is a piece of metal type; they fall in, pile up, and a click scans one (home-case.js) ============ -->
+<section class="kc" id="case" aria-labelledby="kc-t">
+  <h2 class="kh-sr" id="kc-t">the case: live pons launches set in type. click one to scan it.</h2>
+  <p class="kc-lab" aria-hidden="true"><span>the case</span><span>every live pons launch, set in type. <span data-case-hint>throw them around.</span></span></p>
+  <div class="kc-stage" data-case-stage><div class="kc-tip" data-case-tip hidden aria-hidden="true"></div></div>
+  <p class="kc-toast" data-case-toast role="status" hidden></p>
+  <div class="kc-foot">
+    <ul class="kc-key" aria-label="legend">
+      <li><i class="kc-k" aria-hidden="true"></i>on the curve</li>
+      <li><i class="kc-k kc-k--w" aria-hidden="true"></i>50%+ to graduate</li>
+      <li><i class="kc-k kc-k--b" aria-hidden="true"></i>launched &lt; 10 min</li>
+      <li><i class="kc-k kc-k--g" aria-hidden="true"></i>graduated</li>
+      <li><i class="kc-k kc-k--s">size</i>= market cap</li>
+    </ul>
+    <p class="kc-at" data-case-at>reading pons…</p>
+  </div>
+</section>
+<!-- ============ RACE: the coins closest to graduating stand on one track at their curve progress, live from the pons api ============ -->
+<section class="kr" id="race" aria-labelledby="kr-t">
+  <p class="kr-lab"><span><i class="kr-live" aria-hidden="true"></i>index, live</span><span data-race-at>reading pons…</span></p>
+  <h2 class="kr-title" id="kr-t">race to graduate</h2>
+  <div class="kr-top">
+    <div class="kr-lead" data-race-lead>
+      <p class="kr-k">leader</p>
+      <p class="kr-sym"><button class="kr-lb" type="button" data-race-leadbtn hidden><span class="kd-sym" data-race-sym>…</span></button></p>
+      <p class="kr-meta" data-race-meta>a pons launch graduates when its curve raises its target. these are the closest right now.</p>
+    </div>
+    <p class="kr-odo" aria-hidden="true"><span class="kr-odo__n" data-race-odo>0.0</span><span class="kr-odo__u">%</span></p>
+    <p class="kh-sr" data-race-sr></p>
+  </div>
+  <div class="kr-field" data-race-field role="group" aria-label="the pons coins closest to graduating, placed by curve progress. pick one to run the shield">
+    <div class="kr-axis" aria-hidden="true">
+      <i class="kr-line"></i>
+      <span class="kr-t" style="--x:0"><b>0%</b></span>
+      <span class="kr-t" style="--x:.25"><b>25%</b></span>
+      <span class="kr-t" style="--x:.5"><b>50%</b></span>
+      <span class="kr-t" style="--x:.75"><b>75%</b></span>
+      <span class="kr-t kr-t--end" style="--x:1"><b>graduates</b></span>
+    </div>
+    <div class="kr-rows" data-race-rows aria-hidden="true"></div>
+    <p class="kr-empty" data-race-empty>reading pons…</p>
+    <div class="kr-tip" data-race-tip hidden></div>
+  </div>
+  <p class="kr-stat" data-race-stat></p>
+  <p class="kr-foot"><span>curve progress = raised ÷ target, as the pons api reports it. times in utc.</span><span>tap a coin to run the shield on it · <a href="/radar">full index</a></span></p>
+</section>
+
+<!-- ============ WORK: one full-bleed loop per feature, codename left, what it does right; the letters fly over them ============ -->
+<section class="kw" id="work" aria-label="what your agent does">
+  <ul class="kw-list">
+    <li class="kw-item" data-media="kern">
+      <a class="kw-a" href="/app#agent" aria-label="kern: your agent's own key, it never leaves your browser. make your agent">
+        <div class="kw-media" aria-hidden="true"><picture><source media="(max-width: 1023px)" srcset="/assets/media/kern-p.jpg"><img src="/assets/media/kern.jpg" alt="" loading="eager" decoding="async"></picture><video muted loop playsinline preload="none" data-src="/assets/media/kern.mp4" data-src-p="/assets/media/kern-p.mp4"></video></div>
+        <div class="kw-c"><div class="kw-t"><span class="kw-l">kern</span><span class="kw-r">your agent's own key <span class="kw-n">(it never leaves your browser)</span></span></div></div>
+      </a>
+    </li>
+    <li class="kw-item" data-media="specimen">
+      <a class="kw-a" href="/app#xray" aria-label="specimen: x-ray any pons launch before you touch it">
+        <div class="kw-media" aria-hidden="true"><picture><source media="(max-width: 1023px)" srcset="/assets/media/specimen-p.jpg"><img src="/assets/media/specimen.jpg" alt="" loading="lazy" decoding="async"></picture><video muted loop playsinline preload="none" data-src="/assets/media/specimen.mp4" data-src-p="/assets/media/specimen-p.mp4"></video></div>
+        <div class="kw-c"><div class="kw-t"><span class="kw-l">specimen</span><span class="kw-r">x-ray any pons launch before you touch it</span></div></div>
+      </a>
+    </li>
+    <li class="kw-item" data-media="autoset">
+      <a class="kw-a" href="/app#auto" aria-label="autoset: rules it can't break">
+        <div class="kw-media" aria-hidden="true"><picture><source media="(max-width: 1023px)" srcset="/assets/media/autoset-p.jpg"><img src="/assets/media/autoset.jpg" alt="" loading="lazy" decoding="async"></picture><video muted loop playsinline preload="none" data-src="/assets/media/autoset.mp4" data-src-p="/assets/media/autoset-p.mp4"></video></div>
+        <div class="kw-c"><div class="kw-t"><span class="kw-l">autoset</span><span class="kw-r">rules it can't break</span></div></div>
+      </a>
+    </li>
+    <li class="kw-item" data-media="colophon">
+      <a class="kw-a" href="/docs#receipts" aria-label="colophon: a signed receipt for every move">
+        <div class="kw-media" aria-hidden="true"><picture><source media="(max-width: 1023px)" srcset="/assets/media/colophon-p.jpg"><img src="/assets/media/colophon.jpg" alt="" loading="lazy" decoding="async"></picture><video muted loop playsinline preload="none" data-src="/assets/media/colophon.mp4" data-src-p="/assets/media/colophon-p.mp4"></video></div>
+        <div class="kw-c"><div class="kw-t"><span class="kw-l">colophon</span><span class="kw-r">a signed receipt for every move</span></div></div>
+      </a>
+    </li>
+    <li class="kw-item" data-media="proof">
+      <a class="kw-a" href="/verify" aria-label="proof: verify any receipt yourself">
+        <div class="kw-media" aria-hidden="true"><picture><source media="(max-width: 1023px)" srcset="/assets/media/proof-p.jpg"><img src="/assets/media/proof.jpg" alt="" loading="lazy" decoding="async"></picture><video muted loop playsinline preload="none" data-src="/assets/media/proof.mp4" data-src-p="/assets/media/proof-p.mp4"></video></div>
+        <div class="kw-c"><div class="kw-t"><span class="kw-l">proof</span><span class="kw-r">verify any receipt yourself</span></div></div>
+      </a>
+    </li>
+    <li class="kw-item" data-media="source" hidden>
+      <a class="kw-a" href="#" data-link="github" hidden aria-label="source: every line is public on github">
+        <div class="kw-media" aria-hidden="true"><picture><source media="(max-width: 1023px)" srcset="/assets/media/source-p.jpg"><img src="/assets/media/source.jpg" alt="" loading="lazy" decoding="async"></picture><video muted loop playsinline preload="none" data-src="/assets/media/source.mp4" data-src-p="/assets/media/source-p.mp4"></video></div>
+        <div class="kw-c"><div class="kw-t"><span class="kw-l">source</span><span class="kw-r">every line is public on github</span></div></div>
+      </a>
+    </li>
+    <li class="kw-item" data-media="masthead">
+      <a class="kw-a" href="/agents" aria-label="masthead: public agents, live">
+        <div class="kw-media" aria-hidden="true"><picture><source media="(max-width: 1023px)" srcset="/assets/media/masthead-p.jpg"><img src="/assets/media/masthead.jpg" alt="" loading="lazy" decoding="async"></picture><video muted loop playsinline preload="none" data-src="/assets/media/masthead.mp4" data-src-p="/assets/media/masthead-p.mp4"></video></div>
+        <div class="kw-c"><div class="kw-t"><span class="kw-l">masthead</span><span class="kw-r">public agents, live</span></div></div>
+      </a>
+    </li>
+  </ul>
+  <div class="kw-letters" aria-hidden="true"><div class="kw-stage" data-physics="works"></div></div>
+</section>
+
+<!-- ============ PROOF & RECEIPTS: the blue block; falling letters spell it, the paragraph says only what anyone can check ============ -->
+<section class="kb" id="proof" aria-labelledby="kb-t">
+  <div class="kb-stage" data-physics="blue">
+    <h2 class="kh-sr" id="kb-t">proof &amp; receipts</h2>
+    <p class="kb-p">kernhood gives an ai agent a wallet of its own on robinhood chain. the key is drawn in your browser, sealed there with <span class="kb-nw">aes-256-gcm</span> under your passphrase after <span class="kb-nw">600,000</span> rounds of pbkdf2, and never sent to us. before every spend the agent checks the rules you signed: a daily cap, a cap per action and an allow-list. a send that breaks one is refused, and the log names the rule. it x-rays pons launches straight from the chain: curve, holders, dev wallet and first-block buyers, every address linked to blockscout. every move becomes canonical json signed with <span class="kb-nw">eip-191</span> by the agent's key; paste a receipt into /verify and your own browser recomputes the signer. no account, no deposit, and funds are never held by us.</p>
+    <ul class="kb-live" data-live aria-label="read live">
+      <li><a class="kh-chip" href="https://robinhoodchain.blockscout.com" target="_blank" rel="noopener noreferrer" data-blk><i class="kh-dot" aria-hidden="true"></i>robinhood chain · block <b data-block>#…</b></a></li>
+      <li><a class="kh-chip" href="/radar" data-newest>newest on pons · <b class="kh-sym" data-newest-sym>…</b><span data-newest-age></span></a></li>
+      <li><a class="kh-chip kh-chip--w" href="/verify#r=eyJ2IjoxLCJhZ2VudCI6IjB4OGNGMzc3QzAxNjc5NkFkRDMyRjliZkRiZTVCQjUyNkE4NzQwNjU0ZSIsImtpbmQiOiJ4cmF5IiwiZGF0YSI6eyJjYSI6IjB4MGIyNzkwZDcyM2ZjODU1ZTNlMTY5YTkxNGFjMDY0MjEwOGE3OTJlYSIsInN1bW1hcnkiOiLwn5SsIFgtcmF5IMK3ICRISUxCRVJUIChIaWxiZXJ0IEFnZW50cylcbuKPsSBMYXVuY2hlZCBvbiBQb25zIDJoIDMwbSBhZ28gwrcgY3JlYXRvciAweDZkYzjigKYxY2NiXG7imqDvuI8gV2hpdGVsaXN0ZWQgd2FsbGV0cyBhdCBsYXVuY2g6IDNcbvCfkrggQ3JlYXRvciB0YXg6IDIlIMK3IGNyZWF0b3IgZmVlIGdvZXMgdG8gY3JlYXRvclxu8J-TiCBDdXJ2ZTogMTUuMSUgwrcgMC42MzUgb2YgNC4yMDAgRVRIXG7wn5OKIE1hcmtldCBjYXAgJDQuMksgwrcgMzY5IHRyYWRlcyDCtyB2b2x1bWUgJDE1LjZLXG7wn5GlIEhvbGRlcnMgNDIgwrcgdG9wIDEwIHdhbGxldHMgaG9sZCAxOS42JSAoY3VydmUgYW5kIGJ1cm4gZXhjbHVkZWQpIMK3IGNyZWF0b3IgaG9sZHMgMCUgbm93XG5cbkZhY3RzIGZyb20gUG9ucyBhbmQgdGhlIGV4cGxvcmVyLCBub3QgYSBwaWNrLiBUaGUgZnVsbCBibG9jay1ieS1ibG9jayByZXBsYXkgb2YgdGhlIGZpcnN0IGhvdXIgaXMgb25lIHRhcCBiZWxvdy4iLCJzeW1ib2wiOiJISUxCRVJUIn0sImF0IjoiMjAyNi0xMi0wNlQwMjoxODoxNC4yNzRaIiwic2lnIjoiMHhkMDk5NWQ4MzY5MTRkNDhkNzIzOGNkYWQxY2Y3NzBiYjYzMmFjZmFjOWE2NWY2YTg3ZWFiOGE1N2RmNmU2MDdkMjg0ZDM2YWI3ODE4NDg4ZGJmZDk3MmMyMjY4NGU5YzQ5MTZiZTY5NjAzMzZjMzkzMGNkZmEyNzEwZjBlYTQyNzFiIn0" title="a real receipt, signed in a browser by a test agent">check a real receipt</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- @footer -->
+<footer class="k-foot o-foot" id="foot">
+  <div class="k-foot__grid">
+    <nav class="k-foot__col" aria-label="App"><h3>app</h3><a href="/app#agent">kern <i>your agent</i></a><a href="/app#ask">gloss <i>ask</i></a><a href="/app#xray">specimen <i>x-ray</i></a><a href="/app#auto">autoset <i>autopilot</i></a><a href="/app#watch">baseline <i>watch</i></a><a href="/app#swap">ligature <i>swap</i></a><a href="/app#account">pass <i>holder pass</i></a></nav>
+    <nav class="k-foot__col" aria-label="Proof"><h3>proof</h3><a href="/verify">proof <i>verify a receipt</i></a><a href="/agents">masthead <i>public agents</i></a><a href="/radar">index <i>launch radar</i></a><a href="/stats">stats <i>live</i></a></nav>
+    <nav class="k-foot__col" aria-label="Learn"><h3>learn</h3><a href="/docs">manual <i>docs</i></a><a href="/docs#keys">where the key lives</a><a href="/docs#receipts">colophon <i>receipts</i></a><a href="/docs#api">api</a><a href="/token">$kernhood</a></nav>
+    <nav class="k-foot__col" aria-label="Social"><h3>social</h3><a href="#" data-link="x" hidden>x</a><a href="#" data-link="telegram" hidden>telegram</a><a href="#" data-link="github" hidden>github</a></nav>
+    <div class="k-foot__col k-foot__col--plain"><h3>built on</h3><span>robinhood chain</span><span>pons</span><span>blockscout</span><span>eip-191</span><span>cloudflare workers ai</span></div>
+  </div>
+  <div class="k-foot__bot"><span>keys are born in your browser and never leave it. funds are never held by us.</span><span>&copy; <span data-year>2026</span> kernhood &middot; times in utc</span></div>
+  <div class="k-foot__word" aria-hidden="true"><span>kernhood</span></div>
+</footer>
+<!-- @/footer -->
+<!-- @scripts -->
+<script src="/vendor/gsap.min.js" defer></script>
+<script src="/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/vendor/lenis.min.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+<!-- @/scripts -->
+<script src="/vendor/matter.min.js" defer></script>
+<script src="/assets/js/home-physics.js" defer></script>
+<script src="/assets/js/home-kern.js" defer></script>
+<script src="/assets/js/lib/xray.js" defer></script>
+<script src="/assets/js/app-shield.js" defer></script>
+<script src="/assets/js/home-desk.js" defer></script>
+<script src="/assets/js/home-case.js" defer></script>
+<script src="/assets/js/home-race.js" defer></script>
+</body>
+</html>

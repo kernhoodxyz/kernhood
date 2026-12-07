@@ -1,0 +1,107 @@
+/* KERNHOOD home (index.html only). Look contract: kernhood-tools/DESIGN-KERN.md.
+   Rhythm of the reference, measured: black hero with one giant lowercase phrase fitted edge to edge and four small words around it;
+   then full-bleed 100vh loops that stack (each one sticks and the next slides over it) with a codename left and a line right at
+   mid-height (top and bottom, centred, on phones); big white physics letters over them; then the electric-blue block.
+   Sizes are in rem: kern.css sets the root like the reference (1rem = 10px at 1440, 2.6667vw on phones). */
+
+/* the giant phrase waits for the real face instead of flashing a fallback that would not fit the width */
+@font-face { font-family: 'KH Display'; src: url('/assets/fonts/InterTightVF.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: block; }
+
+.k-home { background: #000; }
+.kh { display: block; background: #000; color: #FFF; }
+.kh-sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* ---------- buttons + chips (same as the nav's: white box = action, dark glass chip = info) ---------- */
+.kh-btn { display: inline-flex; align-items: center; padding: .5rem; font: 400 max(1.2rem, 12px)/1 'Inter Tight', ui-sans-serif, system-ui, sans-serif; text-transform: lowercase; white-space: nowrap;
+  color: #000; background: #FFF; border: 0; cursor: pointer; text-decoration: none; transition: background .2s cubic-bezier(.39, .575, .565, 1), color .2s cubic-bezier(.39, .575, .565, 1); }
+.kh-btn--line { color: #FFF; background: transparent; outline: 1px solid #FFF; outline-offset: -1px; }
+.kh-btn.ok { background: #000; color: #FFF; outline: 1px solid #FFF; outline-offset: -1px; }
+.kh-btn[hidden] { display: none; }
+.kh-chip { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem; font: 400 max(1.2rem, 12px)/1 'Inter Tight', ui-sans-serif, system-ui, sans-serif; text-transform: lowercase; white-space: nowrap;
+  color: #FFF; background: rgba(10, 10, 17, .2); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); text-decoration: none; transition: background .2s cubic-bezier(.39, .575, .565, 1), color .2s cubic-bezier(.39, .575, .565, 1); }
+.kh-chip b { font-weight: 400; }
+.kh-chip .kh-sym { text-transform: none; }
+.kh-chip--w { background: #FFF; color: #000; }
+.kh-dot { width: 6px; height: 6px; background: #FFF; border-radius: 50% !important; flex: none; animation: kh-blink 2.4s steps(1) infinite; }
+@keyframes kh-blink { 50% { opacity: .25; } }
+@media (hover: hover) and (pointer: fine) {
+  .kh-btn:hover { background: #000; color: #FFF; outline: 1px solid #FFF; outline-offset: -1px; }
+  .kh-btn--line:hover { background: #FFF; color: #000; }
+  .kh-chip:hover { background: #FFF; color: #000; }
+  .kh-chip--w:hover { background: #000; color: #FFF; }
+}
+
+/* ---------- hero ---------- */
+.kh-hero { position: sticky; top: 0; z-index: 0; height: 100vh; height: 100svh; overflow: hidden; background: #000; color: #FFF; }
+/* "every move" in Inter Tight is 4.767 em of ink (glyphs.py): sized so the ink runs from edge to edge with a hair of black, like theirs */
+.kh-phrase { position: absolute; left: 0; top: 50%; width: 100%; margin: 0; padding-left: .55vw; transform: translateY(-54%);
+  font: 400 20.74vw/.9 'KH Display', 'Inter Tight', ui-sans-serif, system-ui, sans-serif; letter-spacing: -.02em; white-space: nowrap; font-kerning: normal; pointer-events: none; user-select: none; }
+.kh-phrase__t { display: inline-block; margin-left: -.0273em; }
+.kh-phrase.is-split .kh-phrase__t { visibility: hidden; }
+.kh-ch { position: absolute; top: 0; display: block; will-change: transform; }
+.kh-words { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 10.6rem; font-size: 2rem; line-height: 1; pointer-events: none; }
+.kh-w { display: block; white-space: nowrap; transform: translate3d(0, calc(var(--dy) * 1vh), 0); will-change: transform, opacity; }
+.kh-ca { position: absolute; left: 0; right: 0; bottom: 7.2rem; display: flex; justify-content: center; padding: 0 2rem; font-size: max(1.4rem, 13px); line-height: 1; color: rgba(255, 255, 255, .6); }
+.kh-ca p { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .8rem; margin: 0; }
+.kh-ca p[hidden] { display: none; }
+.kh-ca__soon i { font-style: normal; color: rgba(255, 255, 255, .38); }
+.kh-ca__a { font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace; font-size: max(1.3rem, 11.5px); letter-spacing: 0; color: #FFF; text-transform: none; user-select: all; }
+.kh-hint { position: absolute; left: 50%; bottom: 2.4rem; transform: translateX(-50%); font-size: max(1.2rem, 12px); line-height: 1; color: rgba(255, 255, 255, .38); text-decoration: none; }
+.kh-hint:hover { color: #FFF; }
+/* intro: the phrase assembles from scattered letters (home-kern.js); without JS or with reduced motion it simply sits there */
+.kh-js .kh-w, .kh-js .kh-phrase:not(.is-split) { opacity: 0; }
+
+/* ---------- work: full-bleed loops ---------- */
+.kw { position: relative; z-index: 1; }
+.kw-list { margin: 0; padding: 0; list-style: none; }
+.kw-item { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #000; }
+.kw-item[hidden], .kw-item:has(> a[hidden]) { display: none; }
+.kw-a { position: absolute; inset: 0; display: block; color: #FFF; text-decoration: none; }
+.kw-a:focus-visible { outline: 1px solid #FFF; outline-offset: -6px; }
+.kw-media, .kw-media picture, .kw-media img, .kw-media video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.kw-media { background: #000; }
+.kw-media video { opacity: 0; transition: opacity .25s linear; }
+.kw-item.is-live .kw-media video { opacity: 1; }
+.kw-c { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 2.25rem; font-size: 2rem; line-height: 1.2; text-transform: lowercase; }
+.kw-t { display: flex; flex-direction: column; align-items: center; justify-content: space-between; height: 65%; text-align: center; }
+.kw-l, .kw-r { display: block; max-width: 30ch; }
+.kw-n { white-space: nowrap; }
+/* the letters: one sticky stage over all the loops, above their labels, never taking a click */
+.kw-letters { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.kw-stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
+.kp-g { position: absolute; left: 0; top: 0; display: block; overflow: visible; fill: #FFF; pointer-events: none; will-change: transform; transform: translate3d(-9999px, 0, 0); }
+
+/* ---------- proof & receipts: the blue block ---------- */
+.kb { position: relative; z-index: 2; height: 160vh; height: 160svh; background: #0C01FE; color: #FFF; }
+.kb-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 0 2.25rem; }
+.kb-p { position: relative; z-index: 1; margin: 0; font-size: 1.6rem; line-height: 1.5; text-align: justify; text-align-last: justify; hyphens: manual; text-transform: lowercase; }
+.kb-nw { white-space: nowrap; }
+.kb-live { position: relative; z-index: 3; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 3.2rem 0 0; padding: 0; list-style: none; }
+.kb-live li { display: flex; }
+.kb .kp-g { z-index: 2; }
+
+/* ---------- desktop (the reference switches at 1024) ---------- */
+@media (min-width: 1024px) {
+  .kw-c { padding: 0 10.6rem; }
+  .kw-t { flex-direction: row; height: auto; text-align: left; }
+  .kw-l, .kw-r { max-width: none; }
+  .kw-r { text-align: right; }
+  .kb-stage { padding: 0 7.5rem; }
+}
+
+/* ---------- phones: the four small words sit in two columns above and below the phrase ---------- */
+@media (max-width: 1023px) {
+  .kh-words { display: block; padding: 0; }
+  .kh-w { position: absolute; top: calc(var(--my) * 1%); left: 2.25rem; transform: none; }
+  .kh-w--r { left: auto; right: 2.25rem; }
+  .kh-ca { bottom: 8.4rem; }
+  .kh-ca__live { flex-direction: column; }
+  .kh-ca__live .kh-ca__k { display: none; }
+  .kb-p { font-size: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kh-dot { animation: none; }
+  .kh-ch, .kh-w { will-change: auto; }
+  .kw-media video { display: none; }
+}

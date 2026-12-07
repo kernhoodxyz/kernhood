@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>stats · $KERNHOOD on the way to migration · Kernhood</title>
+<meta name="description" content="Live from Pons and the Robinhood Chain explorer: how far $KERNHOOD is on its bonding curve toward the 4.2 ETH migration, trades, holders, creator fees and burns. Every number links to its source.">
+<meta property="og:title" content="$KERNHOOD · live stats">
+<meta property="og:description" content="Curve progress toward migration, trades, holders, creator fees and burns, live from Pons and the explorer.">
+<meta property="og:url" content="https://kernhood.xyz/stats">
+<link rel="canonical" href="https://kernhood.xyz/stats">
+<!-- @head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/InterTightVF.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kernhood">
+<meta property="og:image" content="https://kernhood.xyz/assets/img/og-kern-1.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kernhood.xyz/assets/img/og-kern-1.png">
+<link rel="stylesheet" href="/assets/css/base.css?v=af9344ee8e">
+<link rel="stylesheet" href="/assets/css/kern.css?v=3652a36658">
+<script src="/config.js?v=2d297f33b7"></script>
+<script src="/assets/js/redirect.js?v=35121b8882"></script>
+<!-- @/head -->
+<link rel="stylesheet" href="/assets/css/pages.css?v=45666a10b7">
+<link rel="stylesheet" href="/assets/css/pages-kern.css?v=48e1765151">
+</head>
+<body class="sy-page g-page k-page">
+<!-- @nav -->
+<a class="skip" href="#main">skip to content</a>
+<header class="k-nav" id="nav">
+  <nav aria-label="Main"><ul class="k-nav__list">
+    <li><a class="k-chip" href="/">home</a></li>
+    <li><a class="k-chip" href="/app">app</a></li>
+    <li class="k-nav__opt"><a class="k-chip" href="/agents">agents</a></li>
+    <li class="k-nav__opt"><a class="k-chip" href="/verify">verify</a></li>
+    <li class="k-nav__opt"><a class="k-chip" href="/docs">docs</a></li>
+    <li class="k-nav__opt"><a class="k-chip" href="/token">token</a></li>
+    <li class="k-nav__opt"><a class="k-chip" href="#" data-link="github" hidden>github</a></li>
+    <li class="k-nav__w"><a class="k-chip" href="/app#account" data-connect data-nav-connect>connect</a></li>
+    <li class="k-nav__w k-nav__acct" data-acct hidden><a class="k-chip k-nav__addr" href="/app#account" title="your account"><img data-wicon src="/assets/wallets/wallet-connect.svg?v=eef5dee075" alt="" width="12" height="12"><b data-short></b><small data-acct-sub></small></a><button class="k-chip" type="button" data-logout>logout</button></li>
+    <li class="k-nav__menu"><button class="k-chip menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="menu">menu</button></li>
+  </ul></nav>
+  <a class="k-nav__mark" href="/" aria-label="Kernhood home"><img src="/assets/img/mark.svg?v=7958e02754" alt="" width="50" height="50"></a>
+</header>
+<div class="k-menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="menu">
+  <ul class="k-menu__list">
+    <li><a href="/">home</a></li>
+    <li><a href="/app">app</a></li>
+    <li><a href="/agents">agents</a></li>
+    <li><a href="/verify">verify</a></li>
+    <li><a href="/docs">docs</a></li>
+    <li><a href="/token">token</a></li>
+    <li><a href="/radar">index</a></li>
+    <li><a href="#" data-link="github" hidden>github</a></li>
+    <li><a href="#" data-link="x" hidden>x</a></li>
+    <li><a href="#" data-link="telegram" hidden>telegram</a></li>
+  </ul>
+  <div class="k-menu__foot"><p>your agent, your rules, your receipts. times in utc.</p><a class="k-chip k-chip--grey" href="/docs#keys">where the key lives</a><a class="k-chip k-chip--grey" href="/stats">stats</a></div>
+</div>
+<!-- @/nav -->
+<!-- @sprite -->
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <filter id="oGlow" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="2.2"/></filter>
+    
+  </defs>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-chain" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-candle" viewBox="0 0 24 24"><path d="M8 3v4M8 15v6M16 6v3M16 17v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="5" y="7" width="6" height="8" rx="1.4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="9" width="6" height="8" rx="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-lantern" viewBox="0 0 24 24"><path d="M9 3h6M12 3v2M8.5 7h7l1 2v8l-1 2h-7l-1-2V9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10.5c1.4 1.4 1.6 3 0 4.5-1.6-1.5-1.4-3.1 0-4.5z" fill="currentColor"/><path d="M9 21h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/><path d="M12 8.6l3.4 3.4-3.4 3.4-3.4-3.4z" fill="currentColor"/></symbol>
+</svg>
+<!-- @/sprite -->
+<main id="main">
+<section class="k-hero" aria-labelledby="st-t">
+  <p class="k-hero__w" style="--x:8%;--y:20%">$kernhood</p>
+  <p class="k-hero__w" style="--x:57%;--y:27%">live from pons</p>
+  <h1 class="k-hero__t" id="st-t" style="--fit:5.14">on the curve</h1>
+  <p class="k-hero__w" style="--x:24%;--y:71%">on the way</p>
+  <p class="k-hero__w" style="--x:78%;--y:79%">to migration</p>
+  <div class="k-hero__act"><a class="btn" href="#" data-link="pons" hidden>buy on pons</a><a class="k-chip k-chip--grey" href="/token#wallets">team wallets and burns</a></div>
+</section>
+<p class="k-lead">live from pons and the robinhood chain explorer. when the curve has raised 4.2 eth, pons migrates the coin to a uniswap v4 pool on robinhood chain. nobody at kernhood can speed this up or hold it back. every number below links to where it comes from.</p>
+
+<section class="k-sec" aria-labelledby="st-c">
+  <div class="k-sec__h"><span class="k-sec__n">01</span><h2 class="k-sec__t" id="st-c">bonding curve <em data-st="stage">loading…</em></h2></div>
+  <div class="k-sec__body">
+    <div class="k-curve">
+      <div class="k-curve__top"><b class="k-curve__pct" data-st="pct">–</b><span data-st="raised">– of 4.2 ETH raised</span></div>
+      <div class="k-curve__bar"><i data-st="bar"></i></div>
+      <span data-st="left"></span>
+    </div>
+    <div class="tk-facts" style="margin-top:4rem;border-top:1px solid var(--k-line)">
+      <div class="tk-fact"><span>market cap</span><b data-st="mc">–</b></div>
+      <div class="tk-fact"><span>price</span><b data-st="price">–</b></div>
+      <div class="tk-fact"><span>trades</span><b data-st="trades">–</b></div>
+      <div class="tk-fact"><span>holders</span><b data-st="holders">–</b></div>
+      <div class="tk-fact"><span>volume</span><b data-st="vol">–</b></div>
+      <div class="tk-fact"><span>creator fees earned</span><b data-st="fees">–</b></div>
+      <div class="tk-fact"><span>creator tax</span><b data-st="tax">–</b></div>
+      <div class="tk-fact"><span>burned so far</span><b data-st="burned">–</b></div>
+    </div>
+    <p class="k-note"><span data-st="at">Reading Pons…</span> · sources: <a data-st-src="pons" href="#">Pons launch data</a> · <a data-st-src="earnings" href="#">creator earnings</a> · <a data-st-src="holders" href="#">explorer holder count</a> · <a href="/api/pons/stats">this page as JSON</a></p>
+  </div>
+</section>
+
+<section class="k-sec" aria-labelledby="st-how">
+  <div class="k-sec__h"><span class="k-sec__n">02</span><h2 class="k-sec__t" id="st-how">how migration <em>works on pons</em></h2>
+    <p class="k-sec__p">Every buy on the Pons bonding curve adds ETH to the curve. When the curve holds 4.2 ETH, Pons graduates the coin: its liquidity moves to a Uniswap v4 pool on Robinhood Chain and trading continues there. The curve, the threshold and every trade are public on Pons.</p></div>
+  <div class="k-sec__body">
+    <ul class="wl-list">
+      <li><b>creator fees</b> · Pons pays its creator tax on curve trades to the creator wallet listed on <a href="/token#wallets">/token</a>.</li>
+      <li><b>burns</b> · every burn is listed on <a href="/token#burns">/token</a> with its transaction.</li>
+      <li><b>what the coin unlocks</b> · more daily questions to your agent and more watch slots: <a href="/token#pass">holder pass</a>.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<!-- @footer -->
+<footer class="k-foot o-foot" id="foot">
+  <div class="k-foot__grid">
+    <nav class="k-foot__col" aria-label="App"><h3>app</h3><a href="/app#agent">kern <i>your agent</i></a><a href="/app#ask">gloss <i>ask</i></a><a href="/app#xray">specimen <i>x-ray</i></a><a href="/app#auto">autoset <i>autopilot</i></a><a href="/app#watch">baseline <i>watch</i></a><a href="/app#swap">ligature <i>swap</i></a><a href="/app#account">pass <i>holder pass</i></a></nav>
+    <nav class="k-foot__col" aria-label="Proof"><h3>proof</h3><a href="/verify">proof <i>verify a receipt</i></a><a href="/agents">masthead <i>public agents</i></a><a href="/radar">index <i>launch radar</i></a><a href="/stats">stats <i>live</i></a></nav>
+    <nav class="k-foot__col" aria-label="Learn"><h3>learn</h3><a href="/docs">manual <i>docs</i></a><a href="/docs#keys">where the key lives</a><a href="/docs#receipts">colophon <i>receipts</i></a><a href="/docs#api">api</a><a href="/token">$kernhood</a></nav>
+    <nav class="k-foot__col" aria-label="Social"><h3>social</h3><a href="#" data-link="x" hidden>x</a><a href="#" data-link="telegram" hidden>telegram</a><a href="#" data-link="github" hidden>github</a></nav>
+    <div class="k-foot__col k-foot__col--plain"><h3>built on</h3><span>robinhood chain</span><span>pons</span><span>blockscout</span><span>eip-191</span><span>cloudflare workers ai</span></div>
+  </div>
+  <div class="k-foot__bot"><span>keys are born in your browser and never leave it. funds are never held by us.</span><span>&copy; <span data-year>2026</span> kernhood &middot; times in utc</span></div>
+  <div class="k-foot__word" aria-hidden="true"><span>kernhood</span></div>
+</footer>
+<!-- @/footer -->
+<!-- @scripts -->
+<script src="/vendor/gsap.min.js?v=2d26f4c060" defer></script>
+<script src="/vendor/ScrollTrigger.min.js?v=489bcf6d9c" defer></script>
+<script src="/vendor/lenis.min.js?v=44dcd10f2a" defer></script>
+<script src="/assets/js/core.js?v=86f870f3ee" defer></script>
+<!-- @/scripts -->
+<script src="/assets/js/docs.js?v=c166d3ef9f" defer></script>
+<script type="module" src="/assets/js/stats-page.js?v=e523ac53e5"></script>
+</body>
+</html>
