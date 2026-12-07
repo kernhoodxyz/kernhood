@@ -246,3 +246,10 @@
   .kd-fm__svg .dt { transition: none; opacity: 1; transform: none; }
   .kd-out.is-stale { transition: none; }
 }
+
+/* hero socials: X + Telegram, shown only when the link exists in config.js */
+.kh-soc { position: absolute; left: 0; right: 0; bottom: 14.6rem; z-index: 3; display: flex; justify-content: center; gap: 1rem; padding: 0 2rem; }
+.kh-soc__a { display: inline-flex; align-items: center; gap: .7rem; }
+.kh-soc__a[hidden] { display: none; }
+.kh-soc__a svg { width: 1.5rem; height: 1.5rem; min-width: 14px; min-height: 14px; fill: currentColor; flex: none; }
+@media (max-width: 700px) { .kh-soc { bottom: 17rem; } }
