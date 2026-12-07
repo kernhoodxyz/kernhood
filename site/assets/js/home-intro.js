@@ -1,0 +1,1 @@
+/* hero intro starts from its hidden state only when motion is welcome; dropped again after 4 s if the home script never ran */(function(d){try{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch(e){return}d.classList.add("kh-js");setTimeout(function(){d.classList.remove("kh-js")},4000)})(document.documentElement);

@@ -316,7 +316,7 @@
       {
         if (!dlg) {
           dlg = D.createElement('div'); dlg.className = 'modal'; dlg.hidden = true; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-labelledby', 'soon-t');
-          dlg.innerHTML = `<div class="modal__box" style="text-align:center"><button class="modal__x" type="button" data-close aria-label="Close">${I.x}</button><img class="soon-mark" src="/assets/img/mark.svg" alt="" style="margin:0 auto 14px"><h2 id="soon-t">soon</h2><p id="soon-s" style="margin-top:8px"></p><button class="btn btn--ink" type="button" data-close style="margin-top:20px">Got it</button></div>`;
+          dlg.innerHTML = `<div class="modal__box" style="text-align:center"><button class="modal__x" type="button" data-close aria-label="Close">${I.x}</button><img class="soon-mark" src="/assets/img/mark.svg?v=7958e02754" alt="" style="margin:0 auto 14px"><h2 id="soon-t">soon</h2><p id="soon-s" style="margin-top:8px"></p><button class="btn btn--ink" type="button" data-close style="margin-top:20px">Got it</button></div>`;
           D.body.appendChild(dlg);
           dlg.addEventListener('click', (ev) => { if (ev.target === dlg || ev.target.closest('[data-close]')) close(); });
         }

@@ -23,7 +23,7 @@
     const opts = W.options(), anyDetected = opts.some((x) => x.detected);
     let done = false;
     const m = X.modal('bx-connect', `
-      <div class="bx-cn__head"><span class="bx-cn__mark"><img src="/assets/img/mark.svg" alt="" width="40" height="40"></span><div><h2>${esc(o.title || 'Connect wallet')}</h2><p class="bx-modal__p">${o.text || 'Pick your wallet. Connecting shares your address only.'}</p></div></div>
+      <div class="bx-cn__head"><span class="bx-cn__mark"><img src="/assets/img/mark.svg?v=7958e02754" alt="" width="40" height="40"></span><div><h2>${esc(o.title || 'Connect wallet')}</h2><p class="bx-modal__p">${o.text || 'Pick your wallet. Connecting shares your address only.'}</p></div></div>
       <div class="bx-wl" data-wl></div>
       ${!anyDetected && W.mobile ? '<p class="bx-fine">On a phone, open Kernhood inside your wallet app: tap a wallet above.</p>' : ''}
       <p class="bx-fine">${I.lock}<span>Kernhood never asks for a seed phrase or a private key. Connecting is not a signature and sends nothing.</span></p>
